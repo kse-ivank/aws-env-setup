@@ -27,6 +27,13 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        
+      - name: Run Checkov with Custom Checks
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra
+          framework: terraform
+          external_checks_dirs: check/custom_checks
 
       - name: Run Checkov Security Scan
         uses: bridgecrewio/checkov-action@v12
