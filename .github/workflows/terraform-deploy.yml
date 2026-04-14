@@ -34,6 +34,7 @@ jobs:
           directory: infra
           framework: terraform
           external_checks_dirs: check/custom_checks
+          check: CUSTOM_GRAPH_5
 
       - name: Run Checkov Security Scan
         uses: bridgecrewio/checkov-action@v12
